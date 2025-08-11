@@ -1,0 +1,44 @@
+[
+
+
+    {
+      "id": "fitnexa-user-center",
+      "uri": "lb://fitnexa-user-center",
+      "predicates": ["Path=/ys/health/**,/ys/email/**,/ys/device/user/register,/ys/device/user/login,/ys/device/user/login3rd,/openai/proxy/**,/ys/device/user/email/exist,/openai/mock/proxy/**,/ys/device/user/login/device-id"],
+      "filters" : ["UserToken=false"],
+      "order": 1
+    },
+  
+    {
+      "id": "fitnexa-user-center1",
+      "uri": "lb://fitnexa-user-center",
+      "predicates": ["Path=/ys/device/user/**,/ys/question/**,/openai/external/proxy/**"],
+      "filters" : ["UserToken=true"],
+      "order": 2
+    },
+  
+    {
+      "id": "websocket_service",
+      "uri": "lb:ws://fitnexa-user-center",
+      "predicates": ["Path=/ws/**"],
+      "order": 3
+    },
+  
+    {
+      "id": "fitnexa-api2",
+      "uri": "lb://lang-serve",
+      "predicates": ["Path=/ys/ai/**"],
+      "filters" : ["UserToken=true"],
+      "order": 5
+    },
+  
+    {
+      "id": "bala",
+      "uri": "lb://fitnexa",
+      "predicates": ["Path=/api/**"],
+      "filters" : ["UserToken=true"],
+      "order": 6
+    }
+  
+  ]
+  

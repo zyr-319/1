@@ -1,0 +1,143 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: fitnexa-gateway
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  cloud:
+    loadbalancer:
+      nacos:
+        enabled: false
+    sentinel:
+      transport:
+        dashboard: localhost:8180
+        clientIp: 127.0.0.1
+        port: 8719
+      eager: true
+#      scg:
+#        fallback:
+#          mode: response
+#          response-status: 200
+#          # covert custom exception
+#          response-body: '{"code": YS-500100115,"message": "too many request."}'
+      datasource:
+        api-group:
+          nacos:
+            server-addr: 127.0.0.1:8848
+            dataId: sentinel-api-group
+            group-id: fitnexa-service
+            data-type: json
+            rule-type: gw_api_group
+        flow-rule:
+          nacos:
+            server-addr: 127.0.0.1:8848
+            data-id: sentinel-flow-rule
+            group-id: fitnexa-service
+            data-type: json
+            rule-type: gw_flow
+        degrade-rule:
+          nacos:
+            server-addr: 127.0.0.1:8848
+            data-id: sentinel-service-degrade
+            group-id: fitnexa-service
+            data-type: json
+            rule-type: degrade
+
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      enabled: true
+#      routes:
+#        - id: service1
+#          uri: http://localhost:9090
+#          predicates:
+#            - Path=/ys/health/**,/ys/email/**,/ys/device/user/register,/ys/device/user/login,/ys/device/user/login3rd,/openai/proxy/**,/ys/device/user/email/exist
+#          filters:
+#            - UserToken=false
+#        - id: service2
+#          uri: http://localhost:9090
+#          predicates:
+#            - Path=/ys/device/user/**
+#          filters:
+#            - UserToken=true
+#        - id: websocket_service
+#          uri: ws://localhost:9090
+#          predicates:
+#            - Path=/ws/**
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        group: fitnexa
+        enabled: true
+        register-enabled: false
+  #  devtools:
+#    restart:
+#      # 热部署开关
+#      enabled: true
+
+  # redis配置
+  redis:
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    password:
+    timeout: 6000ms           # 连接超时时长（毫秒）
+    lettuce:
+      pool:
+        max-active: 1000  # 连接池最大连接数（使用负值表示没有限制）
+        max-wait: -1ms    # 连接池最大阻塞等待时间（使用负值表示没有限制）
+        max-idle: 10      # 连接池中的最大空闲连接
+        min-idle: 5       # 连接池中的最小空闲连接
+
+# 日志配置
+logging:
+  config: classpath:log4j2-stdout-file.xml
+  level:
+    com.fitnexa: info
+    org.springframework: info
+
+fitnexa:
+  sentinel:
+    ai-urls: "/ys/ai/island/post-text-message,/ys/ai/island/post-image-message,/ys/ai/island/estimate-nutrients,/ys/ai/coach/post-text-message,/ys/ai/coach/get-daily-topic,/ys/ai/target/generate-target"
+  subscription:
+
+    forbids:
+      - method: GET
+        strict-path: "/ys/ai/report/daily-report,/ys/ai/report/weekly-report,/ys/ai/report/journey-report"
+      - method: POST
+        daily-limits:
+          - path: "/ys/ai/island/post-image-message-free"
+            count: 1
+          - path: "/ys/ai/island/post-image-message"
+            count: 1
+      #      - method: POST
+      #        # 查询报告不让看 识别图表可以看3次
+      #        lazy-path: "/ys/device/user/info,/ys/ai/island/post-image-message,/ys/ai/island/estimate-nutrients,/ys/ai/coach/get-daily-topic,/ws/device/connect/{sid}/{response_type}/{stream_format},/api/journey/submit,/api/journey/update,/api/journey-detail/submit,/api/journey-detail/update"
+      #        strict-path: "/ys/ai/island/post-text-message,/ys/ai/coach/post-text-message"
+
+
+  nacos:
+    gateway:
+      route:
+        data-id: ${spring.application.name}-routes
+        group: ${spring.nacos.discovery.group:fitnexa-service}
+#      discovery:
+#        group: fitnexa-service
+#        public-group: gateway
+#        server-addr: localhost:8848
+      config:
+        server-addr: localhost:8848
+
+      # path-filter-enable: true
+
+  gateway:
+    # type: TEST
+    deploy-model: LOCAL
+  token:
+    expire-time: 43200
+
+

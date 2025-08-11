@@ -1,0 +1,31 @@
+[
+    {
+      "resource": "fitnexa-user-center",
+      "limitApp": "default",
+      "resourceMode": 1,
+      "grade": 1,
+      "count": 400,
+      "strategy": 0,
+      "controlBehavior": 0,
+      "clusterMode": false
+    },
+    {
+      "resource": "fitnexa-ai",
+      "limitApp": "default",
+      "grade": 1,
+      "count": 600,
+      "strategy": 0,
+      "controlBehavior": 0,
+      "clusterMode": false
+    },
+    {
+      "resource": "fitnexa-api",
+      "limitApp": "default",
+      "grade": 1,
+      "count": 600,
+      "strategy": 0,
+      "controlBehavior": 0,
+      "clusterMode": false
+    }
+  
+  ]

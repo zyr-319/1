@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+
+<ruleset name="Custom Rules"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>
+        fitnexa rules
+    </description>
+
+    <!--    <exclude-pattern>.*/com/fitnexa/test/.*</exclude-pattern>-->
+    <!-- Your rules will come here -->
+    <rule ref="rulesets/java/ali-comment.xml">
+        <exclude name="ClassMustHaveAuthorRule"/>
+        <exclude name="AbstractMethodOrInterfaceMethodMustUseJavadocRule"/>
+        <exclude name="CommentsMustBeJavadocFormatRule"/>
+        <exclude name="EnumConstantsMustHaveCommentRule"/>
+        <exclude name="AvoidCommentBehindStatementRule"/>
+    </rule>
+
+    <rule ref="rulesets/java/ali-concurrent.xml"/>
+    <rule ref="rulesets/java/ali-constant.xml"/>
+    <rule ref="rulesets/java/ali-exception.xml"/>
+    <rule ref="rulesets/java/ali-flowcontrol.xml">
+        <exclude name="AvoidComplexConditionRule"/>
+    </rule>
+    <rule ref="rulesets/java/ali-naming.xml">
+        <exclude name="BooleanPropertyShouldNotStartWithIsRule"/>
+        <exclude name="ArrayNamingShouldHaveBracketRule"/>
+    </rule>
+    <rule ref="rulesets/java/ali-oop.xml">
+        <exclude name="StringConcatRule"/>
+    </rule>
+    <rule ref="rulesets/java/ali-orm.xml"/>
+    <rule ref="rulesets/java/ali-other.xml">
+        <exclude name="AvoidNewDateGetTimeRule"/>
+    </rule>
+    <rule ref="rulesets/java/ali-set.xml">
+        <exclude name="CollectionInitShouldAssignCapacityRule"/>
+    </rule>
+
+</ruleset>

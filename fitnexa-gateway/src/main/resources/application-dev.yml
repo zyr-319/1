@@ -1,0 +1,71 @@
+server:
+  port: 8080
+  tomcat:
+    accesslog:
+      enabled: true
+      pattern: '%{yyyy-MM-dd HH:mm:ss.SSS}t %{userToken}r [%I] "%r" %s %Dms'
+      directory: /fitnexa/web-service/gateway/logs
+      prefix: accesslog
+      suffix: .log
+      fileDateFormat: _yyyyMMdd
+      rotate: true
+      renameOnRotate: false
+      buffered: true
+      requestAttributesEnabled: true
+    # tomcat的URI编码
+    uri-encoding: UTF-8
+    # 连接数满后的排队数，默认为100
+    accept-count: 1000
+    threads:
+      # tomcat最大线程数，默认为200
+      max: 800
+      # Tomcat启动初始化的线程数，默认值10
+      min-spare: 100
+
+spring:
+  application:
+    name: fitnexa-gateway
+  cloud:
+    gateway:
+      enabled: true
+      routes:
+        - id: service1
+          uri: http://localhost:9090
+          predicates:
+            - Path=/ys/health/**,/ys/email/**,/ys/device/user/register,/ys/device/user/login,/ys/device/user/login3rd,/openai/proxy/**,/ys/question/selected/search,/ys/device/user/email/exist,/ys/device/user/password/reset,/ys/question/cache/reload
+          filters:
+            - UserToken=false
+        - id: service2
+          uri: http://localhost:9090
+          predicates:
+            - Path=/ys/device/user/**,/ys/question/**
+          filters:
+            - UserToken=true
+        - id: websocket_service
+          uri: ws://localhost:9090
+          predicates:
+            - Path=/ws/**
+  devtools:
+    restart:
+      # 热部署开关
+      enabled: true
+
+  # redis配置
+  redis:
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    password:
+    timeout: 6000ms           # 连接超时时长（毫秒）
+    lettuce:
+      pool:
+        max-active: 1000  # 连接池最大连接数（使用负值表示没有限制）
+        max-wait: -1ms    # 连接池最大阻塞等待时间（使用负值表示没有限制）
+        max-idle: 10      # 连接池中的最大空闲连接
+        min-idle: 5       # 连接池中的最小空闲连接
+
+# 日志配置
+logging:
+  level:
+    com.fitnexa: info
+    org.springframework: info

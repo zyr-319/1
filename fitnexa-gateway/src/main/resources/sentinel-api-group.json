@@ -1,0 +1,39 @@
+[
+    {
+      "apiName":"fitnexa-user-center",
+      "predicateItems": [
+        {
+          "pattern": "/ys/device/**",
+          "matchStrategy": 1
+        },
+        {
+          "pattern": "/ys/email/**",
+          "matchStrategy": 1
+        },
+        {
+          "pattern": "/ys/question/**",
+          "matchStrategy": 1
+        }
+      ]
+    },
+  
+    {
+      "apiName":"fitnexa-ai",
+      "predicateItems": [
+        {
+          "pattern": "/ys/ai/**",
+          "matchStrategy": 1
+        }
+      ]
+    } ,
+  
+    {
+      "apiName":"fitnexa-api",
+      "predicateItems": [
+        {
+          "pattern": "/api/**",
+          "matchStrategy": 1
+        }
+      ]
+    }
+  ]

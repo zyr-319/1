@@ -1,0 +1,30 @@
+
+[
+    {
+      "resource": "fitnexa-user-center",
+      "grade": 0,
+      "count": 10000,
+      "timeWindow": 60,
+      "minRequestAmount": 100,
+      "statIntervalMs": 60000,
+      "slowRatioThreshold": 0.5
+    },
+    {
+      "resource": "fitnexa-ai",
+      "grade": 0,
+      "count": 10000,
+      "timeWindow": 60,
+      "minRequestAmount": 100,
+      "statIntervalMs": 60000,
+      "slowRatioThreshold": 0.5
+    },
+    {
+      "resource": "fitnexa-api",
+      "grade": 0,
+      "count": 10000,
+      "timeWindow": 60,
+      "minRequestAmount": 100,
+      "statIntervalMs": 60000,
+      "slowRatioThreshold": 0.5
+    }
+  ]
